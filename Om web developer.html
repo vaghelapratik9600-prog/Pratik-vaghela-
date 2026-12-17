@@ -1,0 +1,358 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Om Web Developer | Professional Website Design</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --gold:#d6ad60;
+ --black:#080808;
+ --card:#151515;
+ --white:#fff;
+ --muted:#aaa;
+}
+html{scroll-behavior:smooth}
+body{
+ background:var(--black);
+ color:var(--white);
+ font-family:Arial,sans-serif;
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+header{
+ position:sticky;top:0;z-index:100;
+ background:#080808ed;
+ border-bottom:1px solid #302718;
+ padding:15px 7%;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;
+}
+.logo{font-size:23px;font-weight:800;color:var(--gold)}
+.logo span{color:white}
+nav{display:flex;gap:22px}
+nav a{font-size:14px;color:#ddd}
+nav a:hover{color:var(--gold)}
+.btn{
+ display:inline-block;background:var(--gold);
+ color:#090909;padding:12px 23px;
+ border-radius:5px;font-weight:bold;
+ border:1px solid var(--gold);
+ cursor:pointer;transition:.3s;
+}
+.btn:hover{background:transparent;color:var(--gold)}
+.outline{background:transparent;color:var(--gold)}
+section{padding:75px 7%}
+.hero{
+ min-height:590px;display:flex;align-items:center;
+ background:radial-gradient(ellipse at 80% 40%,#4b361a 0%,#17110a 28%,#080808 70%);
+}
+.hero-content{max-width:700px}
+.tag{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.15;margin:20px 0}
+h1 span,.gold{color:var(--gold)}
+.hero p{color:#ccc;max-width:560px;margin-bottom:27px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:34px}
+.section-title p{color:var(--muted);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{
+ background:var(--card);border:1px solid #332a1b;
+ border-radius:12px;overflow:hidden;
+ transition:.3s;
+}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card-body{padding:22px}
+.card h3{color:var(--gold);margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.preview{
+ height:175px;display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ background:linear-gradient(135deg,#292016,#080808);
+ padding:20px;
+}
+.preview strong{font-size:24px;color:var(--gold)}
+.preview small{display:block;color:white}
+.price{font-size:32px;color:var(--gold);font-weight:bold;margin:12px 0}
+.price small{font-size:13px;color:#aaa}
+ul{list-style:none;margin:15px 0}
+li{color:#ddd;padding:6px 0;font-size:14px}
+li:before{content:"✓ ";color:var(--gold)}
+.featured{border:1px solid var(--gold);position:relative}
+.featured:after{
+ content:"POPULAR";position:absolute;top:12px;right:12px;
+ background:var(--gold);color:#000;padding:4px 9px;
+ font-size:10px;font-weight:bold;border-radius:3px;
+}
+.services .card{padding:25px}
+.services .symbol{font-size:30px;color:var(--gold)}
+.about{text-align:center;background:#111}
+.about p{max-width:720px;margin:15px auto;color:#bbb}
+.contact{text-align:center}
+.contact-box{
+ max-width:650px;margin:auto;padding:35px;
+ border:1px solid #5a4525;border-radius:12px;
+ background:linear-gradient(135deg,#1d1810,#101010);
+}
+footer{text-align:center;padding:25px;color:#888;border-top:1px solid #302718}
+footer span{color:var(--gold)}
+.modal{
+ display:none;position:fixed;inset:0;background:#000e;
+ z-index:200;align-items:center;justify-content:center;padding:15px;
+}
+.modal.show{display:flex}
+.modal-box{
+ background:#171717;border:1px solid var(--gold);
+ border-radius:12px;padding:28px;max-width:600px;width:100%;
+ max-height:85vh;overflow:auto;
+}
+.modal-box h2{color:var(--gold);margin-bottom:12px}
+.close{float:right;background:none;border:0;color:white;font-size:26px;cursor:pointer}
+.demo-content{background:#f4eee4;color:#222;padding:25px;border-radius:8px;margin:15px 0}
+.demo-content h3{font-size:25px}
+.demo-content p{margin:10px 0}
+@media(max-width:800px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ nav{gap:12px}
+ nav a{font-size:12px}
+}
+@media(max-width:560px){
+ header{padding:13px 4%;flex-wrap:wrap}
+ nav{width:100%;justify-content:space-between;gap:5px}
+ nav a{font-size:11px}
+ section{padding:55px 5%}
+ .grid{grid-template-columns:1fr}
+ .hero{min-height:510px}
+ .contact-box{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <a href="#" class="logo">OM <span>WEB DEVELOPER</span></a>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#templates">Templates</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">WELCOME TO OM WEB DEVELOPER</div>
+  <h1>We Build Your <span>Dream Website.</span></h1>
+  <p>Professional, modern and mobile-friendly websites for your business. Give your business a powerful online identity with us.</p>
+  <div class="hero-buttons">
+   <a href="#templates" class="btn">Explore Designs</a>
+   <a href="#contact" class="btn outline">Get Started</a>
+  </div>
+ </div>
+</section>
+
+<section id="templates">
+ <div class="section-title">
+  <div class="tag">OUR PORTFOLIO</div>
+  <h2>Website <span class="gold">Templates</span></h2>
+  <p>Choose a design for your business.</p>
+ </div>
+ <div class="grid">
+
+  <div class="card">
+   <div class="preview"><div><strong>CAFE & COFFEE</strong><small>Fresh Taste. Great Moments.</small></div></div>
+   <div class="card-body">
+    <h3>Cafe Website</h3>
+    <p>Beautiful cafe menu, gallery and WhatsApp ordering.</p>
+    <button class="btn" onclick="demo('Cafe Website')">Live Demo</button>
+    <button class="btn outline" onclick="order('Cafe Website')">Order</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="preview"><div><strong>ROYAL HOTEL</strong><small>Luxury & Comfort</small></div></div>
+   <div class="card-body">
+    <h3>Hotel Website</h3>
+    <p>Hotel rooms, services and booking enquiry.</p>
+    <button class="btn" onclick="demo('Hotel Website')">Live Demo</button>
+    <button class="btn outline" onclick="order('Hotel Website')">Order</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="preview"><div><strong>SHOP ONLINE</strong><small>Discover Your Style</small></div></div>
+   <div class="card-body">
+    <h3>E-Commerce Website</h3>
+    <p>Online product catalogue and shopping design.</p>
+    <button class="btn" onclick="demo('E-Commerce Website')">Live Demo</button>
+    <button class="btn outline" onclick="order('E-Commerce Website')">Order</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="preview"><div><strong>YOUR BUSINESS</strong><small>Grow With Us</small></div></div>
+   <div class="card-body">
+    <h3>Business Website</h3>
+    <p>Professional business profile and service pages.</p>
+    <button class="btn" onclick="demo('Business Website')">Live Demo</button>
+    <button class="btn outline" onclick="order('Business Website')">Order</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="preview"><div><strong>CREATIVE STUDIO</strong><small>Design Your Identity</small></div></div>
+   <div class="card-body">
+    <h3>Portfolio Website</h3>
+    <p>Showcase your personal work, skills and projects.</p>
+    <button class="btn" onclick="demo('Portfolio Website')">Live Demo</button>
+    <button class="btn outline" onclick="order('Portfolio Website')">Order</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="preview"><div><strong>REAL ESTATE</strong><small>Find Your Dream Home</small></div></div>
+   <div class="card-body">
+    <h3>Real Estate Website</h3>
+    <p>Property listings, photos and enquiry system.</p>
+    <button class="btn" onclick="demo('Real Estate Website')">Live Demo</button>
+    <button class="btn outline" onclick="order('Real Estate Website')">Order</button>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<section class="services">
+ <div class="section-title">
+  <div class="tag">WHAT WE DO</div>
+  <h2>Our <span class="gold">Services</span></h2>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="symbol">✦</div><h3>Website Design</h3><p>Modern and attractive website designs.</p></div>
+  <div class="card"><div class="symbol">⌘</div><h3>Responsive Website</h3><p>Websites that work on mobile and desktop.</p></div>
+  <div class="card"><div class="symbol">↗</div><h3>Website Publishing</h3><p>Help with hosting and publishing your website.</p></div>
+ </div>
+</section>
+
+<section id="pricing">
+ <div class="section-title">
+  <div class="tag">OUR PACKAGES</div>
+  <h2>Simple <span class="gold">Pricing</span></h2>
+  <p>Choose the right package for your business.</p>
+ </div>
+ <div class="grid">
+
+  <div class="card">
+   <div class="card-body">
+    <h3>Basic</h3>
+    <div class="price">₹1,999 <small>/ starting</small></div>
+    <ul>
+     <li>1-3 Pages</li><li>Mobile Responsive</li>
+     <li>Basic Design</li><li>Contact Details</li>
+     <li>Basic Support</li>
+    </ul>
+    <button class="btn" onclick="order('Basic Package - ₹1,999')">Choose Plan</button>
+   </div>
+  </div>
+
+  <div class="card featured">
+   <div class="card-body">
+    <h3>Standard</h3>
+    <div class="price">₹3,999 <small>/ starting</small></div>
+    <ul>
+     <li>Up to 5 Pages</li><li>Premium Design</li>
+     <li>WhatsApp Integration</li><li>Gallery & Services</li>
+     <li>Mobile Responsive</li>
+    </ul>
+    <button class="btn" onclick="order('Standard Package - ₹3,999')">Choose Plan</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="card-body">
+    <h3>Premium</h3>
+    <div class="price">₹7,999 <small>/ starting</small></div>
+    <ul>
+     <li>Up to 10 Pages</li><li>Premium Custom Design</li>
+     <li>Advanced Features</li><li>Forms & Integration</li>
+     <li>Priority Support</li>
+    </ul>
+    <button class="btn" onclick="order('Premium Package - ₹7,999')">Choose Plan</button>
+   </div>
+  </div>
+
+ </div>
+ <p style="text-align:center;color:#888;margin-top:20px;font-size:12px">*Prices are indicative starting prices. Final quote depends on features, hosting and other requirements.</p>
+</section>
+
+<section class="about" id="about">
+ <div class="tag">ABOUT OUR AGENCY</div>
+ <h2>About <span class="gold">Om Web Developer</span></h2>
+ <p>We create modern, attractive and responsive websites to help businesses build their online presence. Our goal is to turn your ideas into beautiful websites.</p>
+ <a href="#contact" class="btn">Work With Us</a>
+</section>
+
+<section class="contact" id="contact">
+ <div class="contact-box">
+  <div class="tag">LET'S WORK TOGETHER</div>
+  <h2>Start Your <span class="gold">Project Today</span></h2>
+  <p style="color:#aaa;margin:15px 0 25px">Have a website idea? Contact us on WhatsApp and let's build it together.</p>
+  <a class="btn" href="#" onclick="order('New Website Enquiry');return false"> <span>WhatsApp Us</span> </a>
+  <p style="color:#777;font-size:12px;margin-top:18px">Om Web Developer | Your Digital Partner</p>
+ </div>
+</section>
+
+<footer>
+ © 2026 <span>Om Web Developer</span>. All Rights Reserved.
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeDemo()">
+ <div class="modal-box">
+  <button class="close" onclick="closeDemo()">×</button>
+  <div class="tag">LIVE DESIGN PREVIEW</div>
+  <h2 id="demoTitle">Website Demo</h2>
+  <div class="demo-content">
+   <h3 id="demoHeading">Welcome!</h3>
+   <p id="demoText">A sample website preview.</p>
+   <button class="btn" onclick="alert('This is a sample design preview.')">Explore More</button>
+  </div>
+  <p style="color:#aaa;font-size:13px">This is a sample preview. Your final website will be customized according to your customer's requirements.</p>
+ </div>
+</div>
+
+<script>
+// IMPORTANT: Replace this with your WhatsApp number.
+// Use country code 91, without + or spaces.
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+function order(item){
+ const message = "Hello Om Web Developer! I am interested in: "+item+". Please share more details.";
+ const url = "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+ window.open(url,"_blank");
+}
+
+function demo(type){
+ const descriptions={
+  "Cafe Website":"Explore our delicious menu, food gallery and easy ordering experience.",
+  "Hotel Website":"Discover comfortable rooms, premium services and booking enquiries.",
+  "E-Commerce Website":"Explore products and a modern online shopping experience.",
+  "Business Website":"Discover professional business services and company information.",
+  "Portfolio Website":"Showcase your skills, projects and creative work.",
+  "Real Estate Website":"Discover properties, homes and real estate enquiries."
+ };
+ document.getElementById("demoTitle").innerText=type;
+ document.getElementById("demoHeading").innerText=type;
+ document.getElementById("demoText").innerText=descriptions[type];
+ document.getElementById("modal").classList.add("show");
+}
+function closeDemo(){
+ document.getElementById("modal").classList.remove("show");
+}
+</script>
+</body>
+</html>
+```
